@@ -9102,9 +9102,13 @@ async function loadDouban(params = {}) {
     // CapyPlayer 适配：海报字段转完整 URL 并映射到 posterUrl/backdropUrl；条目按 link 类型渲染，详情由 loadDetail 解析
     const fullPoster = posterPath ? (String(posterPath).startsWith("http") ? posterPath : `https://image.tmdb.org/t/p/w500${posterPath}`) : "";
     const fullBackdrop = backdropPath ? (String(backdropPath).startsWith("http") ? backdropPath : `https://image.tmdb.org/t/p/w780${backdropPath}`) : "";
+    // CapyPlayer 海报墙卡片只渲染 title/year/genreTitle —— 集数写进 genreTitle 才能看见
+    const airingLabel = episodeText ? String(episodeText).replace(/^全?/, "") : "";
+    const cardGenre = airingLabel ? (genreTitle ? `${airingLabel} · ${genreTitle}` : airingLabel) : genreTitle;
     return { id: link, link, type: "link", title, mediaType,
       description: episodeText || premiere ? [episodeText, premiere, description].filter(Boolean).join("\n") : description,
-      genreTitle, releaseDate, posterUrl: fullPoster, backdropUrl: fullBackdrop, coverUrl: fullPoster, rating,
+      genreTitle: cardGenre, subTitle: cardGenre, remark: episodeText || "", releaseDate,
+      posterUrl: fullPoster, backdropUrl: fullBackdrop, coverUrl: fullPoster, rating,
       ...(episodeText ? { durationText: episodeText } : {}) };
   }).filter(Boolean);
 }
