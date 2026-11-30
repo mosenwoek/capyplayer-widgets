@@ -9,7 +9,7 @@ var WidgetMetadata = {
   description: "骨朵、平台剧场、流媒体 TOP 10、爱优腾芒哔看点与动画疯人气榜",
   author: "𝙈𝙖𝙠𝙠𝙖𝙋𝙖𝙠𝙠𝙖",
   site: "https://t.me/MakkaPakkaOvO",
-  version: "2.1.2",
+  version: "2.2.3",
   requiredVersion: "0.0.1",
 
   modules: [
@@ -57,7 +57,9 @@ var WidgetMetadata = {
           type: "page",
           startPage: 1
         },
-        { name: "language", title: "语言", type: "language", value: "zh-CN" }
+        { name: "language", title: "语言", type: "language", value: "zh-CN" },
+        { name: "airing", title: "播出角标", type: "enum", value: "off",
+          enumOptions: [{ title: "关闭（原榜单）", value: "off" }, { title: "显示更新集数", value: "on" }] }
       ]
     },
     {
@@ -550,7 +552,20 @@ async function loadDouban(params = {}) {
 
   let list = data?.[params.channel] || [];
   list = Utils.sortList(list, params.sort_type); // 直接同步调用，不再 await
-  return Utils.toVideoItems(Utils.paginate(list, params.page));
+  const page = Utils.paginate(list, params.page);
+  if (params.airing !== "on") return Utils.toVideoItems(page);
+  return page.map(raw => {
+    const item = Utils.toVideoItem(raw);
+    if (!item || item.type !== "tmdb") return item;
+    const { title, mediaType, description, genreTitle, releaseDate, posterPath, backdropPath, rating, episodeText } = raw;
+    const link = `douban-airing:${item.id.replace(".", ":")}`;
+    // 首页可能只收到年份；完整首播日和集数走已能透传的简介。
+    const premiere = mediaType === "tv" && /^\d{4}-\d{2}-\d{2}$/.test(releaseDate) ? `首播：${releaseDate}` : "";
+    return { id: link, link, type: "url", title, mediaType,
+      description: episodeText || premiere ? [episodeText, premiere, description].filter(Boolean).join("\n") : description,
+      genreTitle, releaseDate, posterPath, backdropPath, rating,
+      ...(episodeText ? { durationText: episodeText } : {}) };
+  }).filter(Boolean);
 }
 
 /**
@@ -597,7 +612,7 @@ async function loadDoubanComments(params = {}) {
  * 热评条目的详情：还原成 tmdb 条目，交回 Rex 原生详情页。
  */
 async function loadDetail(link) {
-  const match = /^tmdb:(movie|tv):(\d+)$/.exec(String(link || ""));
+  const match = /^(?:tmdb|douban-airing):(movie|tv):(\d+)$/.exec(String(link || ""));
   if (!match) return null;
   const mediaType = match[1], tmdbId = match[2];
   const key = `${mediaType}.${tmdbId}`;
