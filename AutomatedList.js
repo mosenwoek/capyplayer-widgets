@@ -570,16 +570,14 @@ async function loadDouban(params = {}) {
     const link = `douban-airing:${item.id.replace(".", ":")}`;
     // 首页可能只收到年份；完整首播日和集数走已能透传的简介。
     const premiere = mediaType === "tv" && /^\d{4}-\d{2}-\d{2}$/.test(releaseDate) ? `首播：${releaseDate}` : "";
-    // CapyPlayer 适配：海报字段转完整 URL 并映射到 posterUrl/backdropUrl；条目按 link 类型渲染，详情由 loadDetail 解析
+    // 还原原作者逻辑：保留原字段与 type:"url"/link 语义，不做角标硬塞。
+    // 仅补 posterUrl/backdropUrl 完整 URL（CapyPlayer 读这两个字段渲染海报，缺了会破图）
     const fullPoster = posterPath ? (String(posterPath).startsWith("http") ? posterPath : `https://image.tmdb.org/t/p/w500${posterPath}`) : "";
     const fullBackdrop = backdropPath ? (String(backdropPath).startsWith("http") ? backdropPath : `https://image.tmdb.org/t/p/w780${backdropPath}`) : "";
-    // CapyPlayer 海报墙卡片只渲染 title/year/genreTitle —— 集数写进 genreTitle 才能看见
-    const airingLabel = episodeText ? String(episodeText).replace(/^全?/, "") : "";
-    const cardGenre = airingLabel ? (genreTitle ? `${airingLabel} · ${genreTitle}` : airingLabel) : genreTitle;
-    return { id: link, link, type: "link", title, mediaType,
+    return { id: link, link, type: "url", title, mediaType,
       description: episodeText || premiere ? [episodeText, premiere, description].filter(Boolean).join("\n") : description,
-      genreTitle: cardGenre, subTitle: cardGenre, remark: episodeText || "", releaseDate,
-      posterUrl: fullPoster, backdropUrl: fullBackdrop, coverUrl: fullPoster, rating,
+      genreTitle, releaseDate, posterPath, backdropPath, rating,
+      posterUrl: fullPoster, backdropUrl: fullBackdrop, coverUrl: fullPoster,
       ...(episodeText ? { durationText: episodeText } : {}) };
   }).filter(Boolean);
 }
