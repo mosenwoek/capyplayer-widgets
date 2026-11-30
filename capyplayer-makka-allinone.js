@@ -9001,6 +9001,15 @@ globalThis.loadPlatformList = loadPlatformList;
 // Handler Functions
 // ============================================
 
+
+// CapyPlayer: TMDB 相对路径补全为完整 URL
+function capyFullImg(p, size) {
+  if (!p) return "";
+  const s = String(p);
+  if (s.startsWith("http")) return s;
+  return `https://image.tmdb.org/t/p/${size}${s}`;
+}
+
 const Utils = {
   emptyTips: [{ id: "empty", type: "text", title: "⚠️ 加载失败", description: "请检查网络连线" }],
 
@@ -9090,9 +9099,12 @@ async function loadDouban(params = {}) {
     const link = `douban-airing:${item.id.replace(".", ":")}`;
     // 首页可能只收到年份；完整首播日和集数走已能透传的简介。
     const premiere = mediaType === "tv" && /^\d{4}-\d{2}-\d{2}$/.test(releaseDate) ? `首播：${releaseDate}` : "";
-    return { id: link, link, type: "url", title, mediaType,
+    // CapyPlayer 适配：海报字段转完整 URL 并映射到 posterUrl/backdropUrl；条目按 link 类型渲染，详情由 loadDetail 解析
+    const fullPoster = posterPath ? (String(posterPath).startsWith("http") ? posterPath : `https://image.tmdb.org/t/p/w500${posterPath}`) : "";
+    const fullBackdrop = backdropPath ? (String(backdropPath).startsWith("http") ? backdropPath : `https://image.tmdb.org/t/p/w780${backdropPath}`) : "";
+    return { id: link, link, type: "link", title, mediaType,
       description: episodeText || premiere ? [episodeText, premiere, description].filter(Boolean).join("\n") : description,
-      genreTitle, releaseDate, posterPath, backdropPath, rating,
+      genreTitle, releaseDate, posterUrl: fullPoster, backdropUrl: fullBackdrop, coverUrl: fullPoster, rating,
       ...(episodeText ? { durationText: episodeText } : {}) };
   }).filter(Boolean);
 }
@@ -9128,7 +9140,7 @@ async function loadDoubanComments(params = {}) {
       type: "url",
       link: `tmdb:${mediaType}:${tmdbId}`,
       title: raw.title,
-      description: review || raw.description || "", posterUrl: raw.posterPath, backdropUrl: raw.backdropPath,
+      description: review || raw.description || "", posterUrl: capyFullImg(raw.posterPath,"w500"), backdropUrl: capyFullImg(raw.backdropPath,"w780"),
       rating: raw.rating,
       mediaType,
       genreTitle: raw.genreTitle,
@@ -9156,7 +9168,7 @@ async function loadDetail(link) {
       id: tmdbId,
       type: "tmdb",
       title: raw.title,
-      description: raw.description, posterUrl: raw.posterPath, backdropUrl: raw.backdropPath,
+      description: raw.description, posterUrl: capyFullImg(raw.posterPath,"w500"), backdropUrl: capyFullImg(raw.backdropPath,"w780"),
       rating: raw.rating,
       mediaType,
       genreTitle: raw.genreTitle,
@@ -9325,7 +9337,7 @@ async function loadFlixPatrolRanked(params = {}) {
         link,
         type: "url",
         mediaType,
-        title: raw.tmdbTitle || raw.title || "", posterUrl: raw.posterPath || "", backdropUrl: raw.backdropPath || "",
+        title: raw.tmdbTitle || raw.title || "", posterUrl: capyFullImg(raw.posterPath,"w500"), backdropUrl: capyFullImg(raw.backdropPath,"w780"),
         releaseDate: raw.releaseDate || "",
         rating: raw.rating,
         description: String(raw.rank)
