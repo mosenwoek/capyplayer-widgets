@@ -9358,6 +9358,33 @@ var __ChPoly=(()=>{var es=Object.create;var Lt=Object.defineProperty;var us=Obje
 /* ---- 子功能映射表 ---- */
 const MAKKA_SUBS = {"ALLINONE":[{"label":"全网热播发现","fn":"loadPlatformList","defaults":{"sort_by":"netflix","mediaType":"tv","sortBy":"hot"},"keys":["sort_by","mediaType","sortBy","page"],"rename":{}}],"AutomatedList":[{"label":"豆瓣热榜","fn":"loadDouban","defaults":{"channel":"tv","sort_type":"default","language":"zh-CN","airing":"off"},"keys":["channel","sort_type","page","language","airing"],"rename":{}},{"label":"豆瓣热榜-热评","fn":"loadDoubanComments","defaults":{"channel":"tv","sort_type":"default","language":"zh-CN"},"keys":["channel_1","sort_type","page","language"],"rename":{"channel_1":"channel"}},{"label":"各平台剧场","fn":"loadTheater","defaults":{"brand":"迷雾剧场","status":"all","sort_type":"default","language":"zh-CN"},"keys":["brand","status","sort_type","page","language"],"rename":{}},{"label":"热门番剧","fn":"loadBangumi","defaults":{"genre":"","sort_type":"default","language":"zh-CN"},"keys":["genre","sort_type","page","language"],"rename":{}},{"label":"芒果TV热榜","fn":"loadMangoTV","defaults":{"sort_by":"tv","sort_type":"default","language":"zh-CN"},"keys":["sort_by","sort_type","page","language"],"rename":{}},{"label":"流媒体 TOP 10","fn":"loadFlixPatrol","defaults":{"country":"united-states","platform":"netflix","chart":"all","language":"zh-CN"},"keys":["country","platform_5","chart_5","page","language"],"rename":{"platform_5":"platform","chart_5":"chart"}},{"label":"流媒体 TOP 10（排名）","fn":"loadFlixPatrolRanked","defaults":{"country":"united-states","platform":"netflix","chart":"tv","language":"zh-CN"},"keys":["country","platform_6","chart_6","language"],"rename":{"platform_6":"platform","chart_6":"chart"}},{"label":"爱优腾芒哔-看点","fn":"loadQqTeaserMerged","defaults":{"channel":"tv","tag":"all","sort":"heat","language":"zh-CN"},"keys":["channel_7","tag_7","sort_7","page","language"],"rename":{"channel_7":"channel","tag_7":"tag","sort_7":"sort"}},{"label":"骨朵热榜","fn":"loadGuduo","defaults":{"category":"剧集","language":"zh-CN"},"keys":["category_8","page","language"],"rename":{"category_8":"category"}},{"label":"动画疯人气榜","fn":"loadAniGamer","defaults":{"sort":"monthly","filter":"all","tag":"动作","category":"电影","target":"阖家观赏","language":"zh-CN"},"keys":["sort_9","filter","tag_9","category_9","target","page","language"],"rename":{"sort_9":"sort","tag_9":"tag","category_9":"category"}}],"Globalseries":[{"label":"🌍 全球探索发现","fn":"loadGlobalList","defaults":{"region":"CN","mediaType":"all","sort_by":"hot"},"keys":["region","mediaType","sort_by","page"],"rename":{}},{"label":"🏷️ 高级类型榜单","fn":"Globalseries__loadGenreRank","defaults":{"mediaType":"movie","genre":"scifi","region":"all","sort_by":"popularity"},"keys":["mediaType_1","genre","region_1","sort_by_1","page"],"rename":{"mediaType_1":"mediaType","region_1":"region","sort_by_1":"sort_by"}}],"Guduo-List":[{"label":"骨朵热榜","fn":"loadGuduoRank","defaults":{"category":"剧集"},"keys":["category"],"rename":{}}],"MakkaPakka-ALL":[{"label":"🌸 动漫全境聚合","fn":"routeAnimeOmni","defaults":{"anime_source":"cal","cal_day":"today","bili_sort":"1","hot_cat":"anime","rank_cat":"anime","rank_year":"2026","rank_month":"all","rank_sort":"collects","daily_filter":"today","daily_weekday":"1","daily_sort":"popularity_rat_bgm","tmdb_sort":"trending","anilist_sort":"TRENDING_DESC","mal_sort":"airing"},"keys":["anime_source","cal_day","bili_sort","hot_cat","rank_cat","rank_year","rank_month","rank_sort","daily_filter","daily_weekday","daily_sort","tmdb_sort","anilist_sort","mal_sort","page","traktClientId","language"],"rename":{}},{"label":"🏷️ 全球影剧类别","fn":"MakkaPakka_ALL__loadGenreRank","defaults":{"sort_by":"all","genre":"all","region":"all","order_rule":"popularity"},"keys":["sort_by_1","genre","region","order_rule","page","traktClientId","language"],"rename":{"sort_by_1":"sort_by"}},{"label":"🎬 全能电影榜单","fn":"routeMovieOmni","defaults":{"movie_source":"general","general_sort":"popular","yearly_sort":"2024","genre_sort":"878"},"keys":["movie_source","general_sort","yearly_sort","genre_sort","page","traktClientId","language"],"rename":{}},{"label":"📺 全球综艺频道","fn":"loadVarietyShows","defaults":{"sort_by":"cn","list_type":"hot"},"keys":["sort_by_3","list_type","page","traktClientId","language"],"rename":{"sort_by_3":"sort_by"}},{"label":"🧭 影剧流行风向","fn":"routeTrendsHub","defaults":{"hub_source":"imdb","imdb_sort":"trending_week","mediaType":"all","rt_sort":"rt_movies_home","trakt_sort":"trending","traktType":"all","db_sort":"db_tv_cn"},"keys":["hub_source","imdb_sort","mediaType_4","rt_sort","trakt_sort","traktType","db_sort","page","traktClientId","language"],"rename":{"mediaType_4":"mediaType"}},{"label":"🔀 平台分流片库","fn":"MakkaPakka_ALL__loadPlatformMatrix","defaults":{"sort_by":"tv_drama","platform":"2007","sort":"popularity.desc"},"keys":["sort_by_5","platform_5","sort","page","traktClientId","language"],"rename":{"sort_by_5":"sort_by","platform_5":"platform"}},{"label":"🥇 流媒体TOP10","fn":"loadOfficialTop10","defaults":{"sort_by":"united-states","platform":"netflix","mediaType":"tv"},"keys":["sort_by_6","platform_6","mediaType_6","page","traktClientId","language"],"rename":{"sort_by_6":"sort_by","platform_6":"platform","mediaType_6":"mediaType"}}],"dongmanone":[{"label":"Bangumi 追番日历","fn":"dongmanone__loadBangumiCalendar","defaults":{"sort_by":"today"},"keys":["sort_by","page"],"rename":{}},{"label":"Bilibili 热榜","fn":"loadBilibiliRank","defaults":{"sort_by":"1"},"keys":["sort_by_1","page"],"rename":{"sort_by_1":"sort_by"}},{"label":"Bangumi 近期热门","fn":"fetchRecentHot","defaults":{"category":"anime"},"keys":["category_2","page"],"rename":{"category_2":"category"}},{"label":"Bangumi 年度/季度榜单","fn":"fetchAirtimeRanking","defaults":{"category":"anime","year":"2026","month":"all","sort":"collects"},"keys":["category_3","year","month","sort","page"],"rename":{"category_3":"category"}},{"label":"Bangumi 每日放送 (高级筛选)","fn":"fetchDailyCalendarApi","defaults":{"filterType":"today","specificWeekday":"1","dailySortOrder":"popularity_rat_bgm"},"keys":["filterType","specificWeekday","dailySortOrder"],"rename":{}},{"label":"TMDB 热门/新番","fn":"loadTmdbAnimeRanking","defaults":{"sort_by":"trending"},"keys":["sort_by_5","page"],"rename":{"sort_by_5":"sort_by"}},{"label":"AniList 流行榜","fn":"loadAniListRanking","defaults":{"sort_by":"TRENDING_DESC"},"keys":["sort_by_6","page"],"rename":{"sort_by_6":"sort_by"}},{"label":"MAL 权威榜单","fn":"loadMalRanking","defaults":{"sort_by":"airing"},"keys":["sort_by_7","page"],"rename":{"sort_by_7":"sort_by"}}],"imdb":[{"label":"🔥 影视榜单","fn":"loadImdbList","defaults":{"sort_by":"trending_week","mediaType":"all"},"keys":["sort_by","mediaType","page"],"rename":{}}],"letterboxd":[{"label":"Letterboxd片单","fn":"loadListItems","defaults":{"input_type":"select","actor_select":"https://letterboxd.com/actor/jackie-chan/","list_select":"https://letterboxd.com/jack/list/52-films-by-women-directors-in-2026/","sort_by":"default","genre":"default","decade":"default"},"keys":["input_type","actor_select","list_select","url_customize","sort_by","genre","decade","page"],"rename":{}}],"liumeiti":[{"label":"独家原创","fn":"liumeiti__loadPlatformOriginals","defaults":{"sort_by":"213","genre":"","sortBy":"popularity.desc"},"keys":["sort_by","genre","sortBy","page"],"rename":{}}],"liumeititime":[{"label":"独家原创 & 追更日历","fn":"liumeititime__loadPlatformOriginals","defaults":{"sort_by":"213","contentType":"tv","sortBy":"popularity.desc"},"keys":["sort_by","contentType","sortBy","page"],"rename":{}}],"mediahub":[{"label":"🔥 全球热榜聚合","fn":"mediahub__loadTrendHub","defaults":{"sort_by":"trakt_trending","traktType":"all"},"keys":["sort_by","traktType","page","traktClientId"],"rename":{}},{"label":"📺 平台分流片库","fn":"mediahub__loadPlatformMatrix","defaults":{"sort_by":"2007","category":"tv_drama","sort":"popularity.desc"},"keys":["sort_by_1","category","sort","page","traktClientId"],"rename":{"sort_by_1":"sort_by"}}],"mediahubrepair":[{"label":"🔥 全球热榜聚合","fn":"mediahubrepair__loadTrendHub","defaults":{"sort_by":"trakt_trending","traktType":"all"},"keys":["sort_by","traktType","page","traktClientId"],"rename":{}},{"label":"📺 平台分流片库","fn":"mediahubrepair__loadPlatformMatrix","defaults":{"sort_by":"2007","category":"tv_drama","sort":"popularity.desc"},"keys":["sort_by_1","category","sort","page","traktClientId"],"rename":{"sort_by_1":"sort_by"}}],"movielist":[{"label":"电影综合榜","fn":"loadGeneralMovies","defaults":{"sort_by":"popular"},"keys":["sort_by","page"],"rename":{}},{"label":"年度最佳电影","fn":"loadYearlyBestMovies","defaults":{"sort_by":"2024"},"keys":["sort_by_1","page"],"rename":{"sort_by_1":"sort_by"}},{"label":"按类型探索","fn":"loadGenreMovies","defaults":{"sort_by":"878"},"keys":["sort_by_2","page"],"rename":{"sort_by_2":"sort_by"}}],"redu":[{"label":"🎬 新片追踪","fn":"loadUpcoming","defaults":{"category":"movie_upcoming"},"keys":["category","page"],"rename":{}}],"today":[{"label":"今天看什么（完全随机推荐）","fn":"loadRecommendations","defaults":{"mediaType":"tv"},"keys":["mediaType","traktUser","traktClientId"],"rename":{}},{"label":"Trakt惊喜推荐（基于Trakt记录推荐）","fn":"loadRandomMix","defaults":{},"keys":["traktUser","traktClientId"],"rename":{}},{"label":"那年今日（历史上今天上映电影）","fn":"loadHistoryToday","defaults":{"sort_by":"Global","sortOrder":"time_desc"},"keys":["sort_by","sortOrder","traktUser","traktClientId"],"rename":{}}],"trakt":[{"label":"我的片单","fn":"trakt__loadTraktProfile","defaults":{"section":"updates","type":"all","updateSort":"future_first"},"keys":["section","type","updateSort","page","traktUser","traktClientId"],"rename":{}}],"traktkey":[{"label":"我的片单","fn":"traktkey__loadTraktProfile","defaults":{"section":"updates","type":"all","updateSort":"future_first"},"keys":["section","type","updateSort","page","traktUser"],"rename":{}}],"west":[{"label":"欧美风向标","fn":"loadWesternTrends","defaults":{"sort_by":"rt_movies_home","region":"united-states","mediaType":"tv"},"keys":["sort_by","region","mediaType","page"],"rename":{}}],"xilie":[{"label":"系列电影大满贯","fn":"loadFranchise","defaults":{"presetId":"custom","sortOrder":"asc"},"keys":["presetId","customQuery","sortOrder"],"rename":{}},{"label":"趣味流派探索","fn":"loadNicheGenre","defaults":{"sort_by":"12190","mediaType":"movie","sort":"popularity.desc"},"keys":["sort_by","mediaType","sort","page"],"rename":{}}],"ysbd":[{"label":"TMDB 热门剧集","fn":"loadTodayHotTV","defaults":{"sort_by":"","language":"zh-CN"},"keys":["sort_by","language","page"],"rename":{}},{"label":"TMDB 热门电影","fn":"loadTodayHotMovies","defaults":{"sort_by":"","language":"zh-CN"},"keys":["sort_by_1","language_1","page"],"rename":{"sort_by_1":"sort_by","language_1":"language"}},{"label":"TMDB 高分内容","fn":"tmdbTopRated","defaults":{"type":"movie","language":"zh-CN"},"keys":["type_2","language_2","page"],"rename":{"type_2":"type","language_2":"language"}},{"label":"TMDB 播出平台","fn":"tmdbDiscoverByNetwork","defaults":{"with_networks":"","with_genres":"","air_status":"released","sort_by":"first_air_date.desc","language":"zh-CN"},"keys":["with_networks","with_genres_3","air_status","sort_by_3","page","language_3"],"rename":{"with_genres_3":"with_genres","sort_by_3":"sort_by","language_3":"language"}},{"label":"TMDB 出品公司","fn":"tmdbCompanies","defaults":{"with_companies":"","with_genres":"","air_status":"released","sort_by":"primary_release_date.desc","language":"zh-CN"},"keys":["with_companies","with_genres_4","air_status","sort_by_4","page","language_4"],"rename":{"with_genres_4":"with_genres","sort_by_4":"sort_by","language_4":"language"}},{"label":"TMDB 即将上映","fn":"tmdbUpcomingMovies","defaults":{"language":"zh-CN","primary_release_date.gte":"","primary_release_date.lte":"","with_release_type":"2,3","with_genres":"","vote_average.gte":"","vote_count.gte":"","with_keywords":""},"keys":["language_5","primary_release_date.gte","primary_release_date.lte","with_release_type","with_genres_5","vote_average.gte","vote_count.gte","with_keywords","page"],"rename":{"language_5":"language","with_genres_5":"with_genres"}},{"label":"TMDB 搜索屏蔽","fn":"searchAndBlock","defaults":{"action":"search_only","query":"","language":"zh-CN","tmdb_id":"","media_type":"tv"},"keys":["action_6","query","language_6","tmdb_id","media_type"],"rename":{"action_6":"action","language_6":"language"}},{"label":"TMDB 屏蔽管理","fn":"manageBlockedItems","defaults":{"action":"view","unblock_id":"","unblock_media_type":"tv","import_data":""},"keys":["action_7","unblock_id","unblock_media_type","import_data"],"rename":{"action_7":"action"}},{"label":"豆瓣自定义片单","fn":"loadEnhancedDoubanList","defaults":{},"keys":["url_8","page"],"rename":{"url_8":"url"}},{"label":"豆瓣电影实时热榜","fn":"ysbd__loadDoubanHotListWithTmdb","defaults":{"url":"https://www.douban.com/doubanapp/dispatch?uri=/subject_collection/movie_real_time_hotest/&dt_dapp=1","type":"movie"},"keys":["url_9","type_9"],"rename":{"url_9":"url","type_9":"type"}},{"label":"豆瓣剧集实时热榜","fn":"ysbd__loadDoubanHotListWithTmdb","defaults":{"url":"https://www.douban.com/doubanapp/dispatch?uri=/subject_collection/tv_real_time_hotest/&dt_dapp=1","type":"tv"},"keys":["url_10","type_10"],"rename":{"url_10":"url","type_10":"type"}},{"label":"豆瓣书影音实时热榜","fn":"ysbd__loadDoubanHotListWithTmdb","defaults":{"url":"https://www.douban.com/doubanapp/dispatch?uri=/subject_collection/subject_real_time_hotest/&dt_dapp=1","type":"subject"},"keys":["url_11","type_11"],"rename":{"url_11":"url","type_11":"type"}},{"label":"豆瓣 Top 250 电影","fn":"loadDoubanItemsFromApi","defaults":{"url":"https://m.douban.com/rexxar/api/v2/subject_collection/movie_top250/items","limit":"20"},"keys":["url_12","page","limit"],"rename":{"url_12":"url"}},{"label":"豆瓣电影推荐","fn":"loadDoubanRecommendMovies","defaults":{"category":"全部","type":"全部","tags":"","limit":"20"},"keys":["category","type_13","tags","page","limit"],"rename":{"type_13":"type"}},{"label":"豆瓣剧集推荐","fn":"loadDoubanRecommendShows","defaults":{"type":"tv","limit":"20"},"keys":["type_14","page","limit"],"rename":{"type_14":"type"}},{"label":"IMDb Top 250 电影","fn":"ysbd__loadImdbCardItems","defaults":{"url":"https://www.imdb.com/chart/top/?ref_=nv_mv_250","limit":"20"},"keys":["url_15","page","limit"],"rename":{"url_15":"url"}},{"label":"IMDb Top 250 剧集","fn":"ysbd__loadImdbCardItems","defaults":{"url":"https://www.imdb.com/chart/toptv/?ref_=nv_tvv_250","limit":"20"},"keys":["url_16","page","limit"],"rename":{"url_16":"url"}},{"label":"IMDB 自定义片单","fn":"ysbd__loadImdbCardItems","defaults":{"limit":"20"},"keys":["url_17","page","limit"],"rename":{"url_17":"url"}},{"label":"Bangumi 近期热门动画","fn":"fetchRecentHot_bg","defaults":{},"keys":["page"],"rename":{}},{"label":"Bangumi 动画总排行","fn":"fetchAirtimeRanking_bg","defaults":{"type":"all","year":"","month":"all","tag":"","genre_tag":"","region":"","audience":"","title_keyword":"","sort":"rank"},"keys":["type_19","year","month","tag","genre_tag","region","audience","title_keyword","sort_19","page"],"rename":{"type_19":"type","sort_19":"sort"}},{"label":"Bangumi 动画放送日历","fn":"fetchDailyCalendarApi_bg","defaults":{"filterType":"today","specificWeekday":"1","dailySortOrder":"popularity_rat_bgm","dailyRegionFilter":"all"},"keys":["filterType","specificWeekday","dailySortOrder","dailyRegionFilter"],"rename":{}},{"label":"Bangumi 动画标签","fn":"fetchBangumiTagPage_bg","defaults":{"tag_keyword":"","airtime_year":"","airtime_month":"","sort":"rank"},"keys":["tag_keyword","airtime_year","airtime_month","sort_21","page"],"rename":{"sort_21":"sort"}}],"zjrl":[{"label":"追剧日历 (Drama)","fn":"loadTvCalendar","defaults":{"mode":"update_today","sort_by":"Global"},"keys":["mode","sort_by","page"],"rename":{}},{"label":"综艺时刻 (Variety)","fn":"loadVarietyCalendar","defaults":{"mode":"today","sort_by":"cn"},"keys":["mode_1","sort_by_1","page"],"rename":{"mode_1":"mode","sort_by_1":"sort_by"}},{"label":"动漫周更 (Anime)","fn":"zjrl__loadBangumiCalendar","defaults":{"sort_by":"today"},"keys":["sort_by_2","page"],"rename":{"sort_by_2":"sort_by"}}],"zongyi":[{"label":"综艺聚合","fn":"loadVarietyUltimate","defaults":{"listType":"calendar","days":"14","region":"all"},"keys":["listType","days","region","page"],"rename":{}}]};
 
+/* ---- loadDetail 分发器（多文件撞名，按 link 格式路由）---- */
+async function loadDetail(link) {
+  const l = String(link || "");
+  const routes = [{ test: (l) => /^(?:tmdb|douban-airing):/.test(l), fn: "AutomatedList__loadDetail" },{ test: (l) => /^(?:tmdb|douban):/.test(l), fn: "ysbd__loadDetail" }];
+  for (const r of routes) {
+    try {
+      if (r.test(l)) {
+        const fn = globalThis[r.fn];
+        if (typeof fn === "function") {
+          const out = await fn(link);
+          if (out) return out;
+        }
+      }
+    } catch (e) {
+      console.error("loadDetail route failed:", r.fn, e.message);
+    }
+  }
+  // 兜底：逐个尝试
+  for (const r of routes) {
+    const fn = globalThis[r.fn];
+    if (typeof fn !== "function") continue;
+    try { const out = await fn(link); if (out) return out; } catch (e) {}
+  }
+  return null;
+}
+globalThis.loadDetail = loadDetail;
+
 /* ---- 统一调度器们 ---- */
 
 async function makka_ALLINONE(params = {}) {
@@ -10109,6 +10136,15 @@ globalThis.loadPlatformList = loadPlatformList;
 // Handler Functions
 // ============================================
 
+
+// CapyPlayer: TMDB 相对路径补全为完整 URL
+function capyFullImg(p, size) {
+  if (!p) return "";
+  const s = String(p);
+  if (s.startsWith("http")) return s;
+  return `https://image.tmdb.org/t/p/${size}${s}`;
+}
+
 const Utils = {
   emptyTips: [{ id: "empty", type: "text", title: "⚠️ 加载失败", description: "请检查网络连线" }],
 
@@ -10198,9 +10234,12 @@ async function loadDouban(params = {}) {
     const link = `douban-airing:${item.id.replace(".", ":")}`;
     // 首页可能只收到年份；完整首播日和集数走已能透传的简介。
     const premiere = mediaType === "tv" && /^\d{4}-\d{2}-\d{2}$/.test(releaseDate) ? `首播：${releaseDate}` : "";
-    return { id: link, link, type: "url", title, mediaType,
+    // CapyPlayer 适配：海报字段转完整 URL 并映射到 posterUrl/backdropUrl；条目按 link 类型渲染，详情由 loadDetail 解析
+    const fullPoster = posterPath ? (String(posterPath).startsWith("http") ? posterPath : `https://image.tmdb.org/t/p/w500${posterPath}`) : "";
+    const fullBackdrop = backdropPath ? (String(backdropPath).startsWith("http") ? backdropPath : `https://image.tmdb.org/t/p/w780${backdropPath}`) : "";
+    return { id: link, link, type: "link", title, mediaType,
       description: episodeText || premiere ? [episodeText, premiere, description].filter(Boolean).join("\n") : description,
-      genreTitle, releaseDate, posterPath, backdropPath, rating,
+      genreTitle, releaseDate, posterUrl: fullPoster, backdropUrl: fullBackdrop, coverUrl: fullPoster, rating,
       ...(episodeText ? { durationText: episodeText } : {}) };
   }).filter(Boolean);
 }
@@ -10236,7 +10275,7 @@ async function loadDoubanComments(params = {}) {
       type: "url",
       link: `tmdb:${mediaType}:${tmdbId}`,
       title: raw.title,
-      description: review || raw.description || "", posterUrl: raw.posterPath, backdropUrl: raw.backdropPath,
+      description: review || raw.description || "", posterUrl: capyFullImg(raw.posterPath,"w500"), backdropUrl: capyFullImg(raw.backdropPath,"w780"),
       rating: raw.rating,
       mediaType,
       genreTitle: raw.genreTitle,
@@ -10248,7 +10287,7 @@ async function loadDoubanComments(params = {}) {
 /**
  * 热评条目的详情：还原成 tmdb 条目，交回 Rex 原生详情页。
  */
-async function loadDetail(link) {
+async function AutomatedList__loadDetail(link) {
   const match = /^(?:tmdb|douban-airing):(movie|tv):(\d+)$/.exec(String(link || ""));
   if (!match) return null;
   const mediaType = match[1], tmdbId = match[2];
@@ -10264,7 +10303,7 @@ async function loadDetail(link) {
       id: tmdbId,
       type: "tmdb",
       title: raw.title,
-      description: raw.description, posterUrl: raw.posterPath, backdropUrl: raw.backdropPath,
+      description: raw.description, posterUrl: capyFullImg(raw.posterPath,"w500"), backdropUrl: capyFullImg(raw.backdropPath,"w780"),
       rating: raw.rating,
       mediaType,
       genreTitle: raw.genreTitle,
@@ -10433,7 +10472,7 @@ async function loadFlixPatrolRanked(params = {}) {
         link,
         type: "url",
         mediaType,
-        title: raw.tmdbTitle || raw.title || "", posterUrl: raw.posterPath || "", backdropUrl: raw.backdropPath || "",
+        title: raw.tmdbTitle || raw.title || "", posterUrl: capyFullImg(raw.posterPath,"w500"), backdropUrl: capyFullImg(raw.backdropPath,"w780"),
         releaseDate: raw.releaseDate || "",
         rating: raw.rating,
         description: String(raw.rank)
@@ -10714,6 +10753,7 @@ async function loadQqTeaserMerged(params = {}) {
     throw error;
   }
 }
+globalThis.AutomatedList__loadDetail = AutomatedList__loadDetail;
 globalThis.loadDouban = loadDouban;
 globalThis.loadDoubanComments = loadDoubanComments;
 globalThis.loadTheater = loadTheater;
@@ -16411,7 +16451,7 @@ async function manageBlockedItems(params) {
   return resultItems;
 }
 
-async function loadDetail(link) {
+async function ysbd__loadDetail(link) {
   try {
     if (link.startsWith("block://")) {
       const parts = link.replace("block://", "").split("/");
@@ -19213,6 +19253,7 @@ async function fetchBangumiTagPage_bg(params = {}) {
         return [];
     }
 }
+globalThis.ysbd__loadDetail = ysbd__loadDetail;
 globalThis.loadTodayHotTV = loadTodayHotTV;
 globalThis.loadTodayHotMovies = loadTodayHotMovies;
 globalThis.tmdbTopRated = tmdbTopRated;
